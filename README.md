@@ -20,3 +20,7 @@ A funny satirical stealth game: sneak Apa across the border, avoid police & BGB 
 Single-file HTML/CSS/JS game (`index.html`) — no build step. Hosted on Vercel.
 
 *Satire / parody game made for fun.*
+
+## 🎮 Play now
+
+**https://apa-dhukbe.vercel.app**
