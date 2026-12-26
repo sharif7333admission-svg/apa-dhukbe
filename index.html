@@ -169,6 +169,7 @@
   .stars{font-size:2.2rem;letter-spacing:.2rem;line-height:1.2}
   .pill.effect-pill{background:#5b2a86;color:#fff;border-color:#5b2a86}
   .menu-meta{font-weight:800;color:var(--green-deep);margin:.35rem 0 .1rem}
+  .menu-quote{background:var(--card2);border:1.5px dashed var(--orange);border-radius:14px;padding:.55rem .9rem;font-weight:800;color:var(--ink);margin:.55rem auto .2rem;max-width:480px;min-height:2.6em;display:flex;align-items:center;justify-content:center}
   .level-select{display:flex;gap:.42rem;justify-content:center;flex-wrap:wrap;margin:.55rem 0 .2rem}
   .level-btn{border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:14px;
     font-weight:800;padding:.42rem .62rem;font-size:.92rem;line-height:1.25}
@@ -455,6 +456,7 @@
             <button class="diff-btn" data-diff="hard">🥵 কঠিন · স্কোর ×২</button>
           </div>
           <div class="menu-meta" id="menuMeta">🏆 সেরা স্কোর ০ · ⭐ ০/২১</div>
+          <div class="menu-quote" id="menuQuote">“শেখ হাসিনা পালায় না!” — আপা</div>
           <div class="level-select" id="levelSelect" aria-label="লেভেল বেছে নিন"></div>
           <button class="big-btn" id="playBtn">▶️ খেলা শুরু</button>
           <p style="font-size:.95rem">⌨️ কীবোর্ডে <b>W A S D</b> দিয়েও খেলা যাবে — <b>D</b> চেপে এগোন, <b>W/S</b> লেন বদল, <b>A</b> পিছনে, <b>Shift+D</b> দৌড়, <b>X</b> থামুন।</p>
@@ -484,6 +486,7 @@
           <div class="stars" id="completeStars">⭐⭐⭐</div>
           <h2 id="completeTitle">লেভেল পার!</h2>
           <p id="completeText"></p>
+          <div class="quote" id="completeQuote"></div>
           <div class="stat-grid" id="completeStats"></div>
           <div class="actions">
             <button class="big-btn" id="nextBtn">পরের লেভেল ▶️</button>
@@ -499,6 +502,7 @@
           <div class="avatar-stage"><svg class="big-avatar avatar-svg" role="img" aria-label="হাসিমুখ আপার কার্টুন অ্যাভাটার"><use href="#apaHappy"></use></svg><span class="avatar-badge">👑</span></div>
           <h2>আপা ঢুকে গেছেন!</h2>
           <p>পুলিশ ফাঁকি, বিজিবি ফাঁকি — আস্তে আস্তে হেঁটে আপা পৌঁছে গেলেন ঢাকায়। স্যুটকেস হাতে, মুখে সেই বিখ্যাত হাসি: <b>“বলেছিলাম না, ঢুকবই!”</b></p>
+          <div class="quote" id="winQuote"></div>
           <div class="stat-grid" id="winStats"></div>
           <div class="actions">
             <button class="big-btn" id="againBtn">↺ আবার খেলুন</button>
@@ -773,10 +777,28 @@ var apaBubble = null, guardBubble = null;
 var fx = [];                    /* particles: stars, tears, dust, sandals, comic words */
 var beaten = null;              /* ganadhulai sequence state */
 var tauntCooldown = 0, ambientTimer = 5, dangerPeak = false, apaJumpUntil = 0;
-var APA_LINES = ["আমি ঢুকবোই!","আস্তে আস্তে... কেউ দেখেনি তো?","স্যুটকেসটা বড্ড ভারী!","ঢাকায় গিয়ে ইলিশ খাবো!","পুলিশ ভাই, আমি তো শুধু হাঁটছি!","বেনাপোল আর কত দূর?","চা খেতে মন চাইছে..."];
-var BOASTS = ["আমি ঢুকবোই, দেখে নিও!","ধরতে পারলে ধরো!","আপা আসছে, রাস্তা ছাড়ো!","এত গার্ড দিয়েও লাভ নাই!","ঢাকা, আমি আসছি!","হিহি, কেউ দেখেনি!"];
-var GUARD_LINES = ["কে ওখানে?!","কিছু একটা নড়লো মনে হলো...","চা খেয়ে আসি নাকি?","আজ আপা আসবে নাকি?","হুইসেল রেডি আছে!","চোখ খোলা রাখো সবাই!"];
-var CRY_LINES = ["ওরে মা গো!","মাফ করে দাও!","আমি আর ঢুকবো না!","ব্যথা লাগছে তো!","কান্না পাচ্ছে...","আর জীবনেও আসবো না!"];
+var APA_LINES = ["আমি ঢুকবোই!","আস্তে আস্তে... কেউ দেখেনি তো?","স্যুটকেসটা বড্ড ভারী!","ঢাকায় গিয়ে ইলিশ খাবো!","পুলিশ ভাই, আমি তো শুধু হাঁটছি!","বেনাপোল আর কত দূর?","চা খেতে মন চাইছে...","আমি কারো কাছে মাথা নত করি না!","জনগণই আমার শক্তি!","আমি মরতে ভয় পাই না!","আমাকে আটকানো যাবে না!","শেখ হাসিনা পালায় না!"];
+var BOASTS = ["আমি ঢুকবোই, দেখে নিও!","ধরতে পারলে ধরো!","আপা আসছে, রাস্তা ছাড়ো!","এত গার্ড দিয়েও লাভ নাই!","ঢাকা, আমি আসছি!","হিহি, কেউ দেখেনি!","শেখ হাসিনা পালায় না!","শেখের বেটি পালায় না!","আমি কারো কাছে মাথা নত করি না!","জনগণই আমার শক্তি!","আমি মরতে ভয় পাই না!","আমাকে আটকানো যাবে না!"];
+var GUARD_LINES = ["কে ওখানে?!","কিছু একটা নড়লো মনে হলো...","চা খেয়ে আসি নাকি?","আজ আপা আসবে নাকি?","হুইসেল রেডি আছে!","চোখ খোলা রাখো সবাই!","আপা, আবার আপনি!","পালায় না ঠিকই, লুকায় তো!","বর্ডারে আবার ধরা!"];
+var CRY_LINES = ["ওরে মা গো!","মাফ করে দাও!","আমি আর ঢুকবো না!","ব্যথা লাগছে তো!","কান্না পাচ্ছে...","আর জীবনেও আসবো না!","শেখ হাসিনা পালায় না... কিন্তু ধরা খায়!","মাফ করে দাও, আমি আর ঢুকবো না!","আমি ফিরে আসবো... একদিন!"];
+/* famous satire dialogue banks, by context */
+var START_LINES = ["শেখ হাসিনা পালায় না!","শেখের বেটি পালায় না!","আমি এসেছি, আমি থাকবো!","আমার দেশ, আমি ঢুকবোই!"];
+var SPOTTED_LINES = ["আরে, আমি তো এমনি হাঁটছিলাম!","আমি পালাচ্ছি না, কৌশল বদলাচ্ছি!","দেখলেই কি ধরা যায় নাকি!"];
+var HIDE_LINES = ["আমি নাই... আমি নাই...","মূর্তি সেজে আছি, কেউ দেখবে না!"];
+var CAUGHT_LINES = ["শেখ হাসিনা পালায় না... কিন্তু ধরা খায়!","মাফ করে দাও, আমি আর ঢুকবো না!","আমি ফিরে আসবো... একদিন!"];
+var WIN_LINES = ["বলেছিলাম না, শেখ হাসিনা পালায় না!","আমি ঢুকেছি! আমি পেরেছি!","ঢাকা, আমি ফিরে এসেছি!"];
+var GUARD_REPLIES = ["আপা, আবার আপনি!","পালায় না ঠিকই, লুকায় তো!","বর্ডারে আবার ধরা!"];
+var MENU_QUOTES = START_LINES.concat(["আমি কারো কাছে মাথা নত করি না!","জনগণই আমার শক্তি!","আমি মরতে ভয় পাই না!","আমাকে আটকানো যাবে না!"]);
+var lastLineByKey = {};
+function pickNoRepeat(arr, key){
+  if (!arr.length) return "";
+  var line = arr[Math.floor(Math.random() * arr.length)], tries = 0;
+  while (arr.length > 1 && line === lastLineByKey[key] && tries++ < 8)
+    line = arr[Math.floor(Math.random() * arr.length)];
+  lastLineByKey[key] = line;
+  return line;
+}
+var spottedLineTimer = 0, hideLineTimer = 0;
 var CROWD_LINES = ["ধর ধর!","আপা ধরা খাইছে!","গণধোলাই দে!","আর ঢুকবি?","চপ্পল রেডি!"];
 var HIT_WORDS = ["ধপ!","ঠাস!","ঢিসুম!","বাপরে!","ধুম!","টাস!"];
 var walkPhase = 0, stepTimer = 0, beepTimer = 0, bannerTimer = 0;
@@ -815,6 +837,7 @@ function loadLevel(idx, keepScore){
   $("levelPill").innerHTML = "লেভেল <b>" + bn(idx + 1) + "</b> · " + L.name;
   setTicker(L.intro.replace(/^লেভেল [০-৯] · /, ""));
   showBanner(L.intro);
+  sayApa(pickNoRepeat(START_LINES, "start"), 3);
   setStatus("চেপে ধরুন — আপা আস্তে আস্তে এগোবেন। গার্ড তাকালে থামুন!", "");
 }
 
@@ -918,7 +941,7 @@ function tauntApa(){
   tauntCooldown = 2.4;
   apaJumpUntil = elapsed + .45;
   addScore(10);
-  sayApa(pick(BOASTS), 2.6);
+  sayApa(pickNoRepeat(BOASTS, "boast"), 2.6);
   sndPop();
   for (var i = 0; i < 6; i++)
     spawnFx("star", apa.x + (Math.random()-.5)*56, apa.y - 130 - Math.random()*36,
@@ -931,7 +954,7 @@ function tauntApa(){
   if (heard){
     alert = Math.min(96, alert + 17);
     lastDetector = {type:heard.type, label:heard.type === "bgb" ? "বিজিবি" : "পুলিশ"};
-    sayGuard(heard, "শুনলাম কিন্তু! কে ওখানে?!", 2.6);
+    sayGuard(heard, pickNoRepeat(["শুনলাম কিন্তু! কে ওখানে?!"].concat(GUARD_REPLIES), "guardHeard"), 2.6);
     setStatus("📣 গার্ড শুনে ফেলেছে! সন্দেহ বেড়ে গেল — এখন চুপ করে থাকুন!", "danger");
     tone(880, .14, "square", .06);
   } else {
@@ -1052,6 +1075,8 @@ function update(dt){
   });
   updateFx(dt);
   if (tauntCooldown > 0) tauntCooldown -= dt;
+  if (spottedLineTimer > 0) spottedLineTimer -= dt;
+  if (hideLineTimer > 0) hideLineTimer -= dt;
   if (mode === "beaten"){ updateBeaten(dt); updateHud(); return; }
   if (mode !== "playing"){ updateHud(); return; }
   /* ambient funny dialogue */
@@ -1060,11 +1085,12 @@ function update(dt){
     ambientTimer = 6 + Math.random() * 4;
     var bubbleBusy = (apaBubble && elapsed < apaBubble.until) || (guardBubble && elapsed < guardBubble.until);
     if (!bubbleBusy){
-      if (Math.random() < .58) sayApa(pick(APA_LINES));
+      if (apa.hidden || apa.frozen) sayApa(pickNoRepeat(HIDE_LINES, "hide"));
+      else if (Math.random() < .58) sayApa(pickNoRepeat(APA_LINES, "apa"));
       else {
         var near = null, nd = 560;
         guards.forEach(function(g){ var d = Math.abs(g.x - apa.x); if (d < nd){ nd = d; near = g; } });
-        if (near) sayGuard(near, pick(GUARD_LINES));
+        if (near) sayGuard(near, pickNoRepeat(GUARD_LINES, "guard"));
       }
     }
   }
@@ -1110,6 +1136,9 @@ function update(dt){
   /* suspicion */
   var det = detectionRate();
   apa.frozen = det.seenStopped && !apa.moving;
+  if ((apa.hidden || apa.frozen) && hideLineTimer <= 0 && (!apaBubble || elapsed > apaBubble.until)){
+    sayApa(pickNoRepeat(HIDE_LINES, "hide"), 2.4); hideLineTimer = 9;
+  }
   if (det.rate > 0){
     alert += det.rate * dt;
     lastDetector = det.source;
@@ -1118,7 +1147,10 @@ function update(dt){
     setStatus("👁️ " + det.source.label + " দেখে ফেলেছে — থামুন! নড়লেই ধরা!", "danger");
     if (!guardBubble || elapsed > guardBubble.until){
       for (var gi2 = 0; gi2 < guards.length; gi2++)
-        if (guards[gi2].detecting){ sayGuard(guards[gi2], "দেখছি কিন্তু! থামো!", 1.8); break; }
+        if (guards[gi2].detecting){ sayGuard(guards[gi2], pickNoRepeat(["দেখছি কিন্তু! থামো!"].concat(GUARD_REPLIES), "guardSpot"), 1.8); break; }
+    }
+    if (spottedLineTimer <= 0 && (!apaBubble || elapsed > apaBubble.until)){
+      sayApa(pickNoRepeat(SPOTTED_LINES, "spotted"), 2.4); spottedLineTimer = 9;
     }
   } else {
     var decay = apa.hidden ? 46 : (apa.moving ? 20 : 32);
@@ -1157,15 +1189,15 @@ function update(dt){
       it.taken = true; itemsGotTotal++;
       var meta = ITEM_META[it.kind];
       addScore(meta.pts);
-      if (it.kind === "cha"){ speedUntil = elapsed + 6; alert = Math.max(0, alert - 25); showBanner("☕ চা-শক্তি! ৬ সেকেন্ড ঝড়ের গতি (+" + bn(meta.pts) + ")"); sayApa("চা খেয়ে শক্তি পেলাম, এবার দৌড়!", 2.4); }
-      else if (it.kind === "disguise"){ disguiseUntil = elapsed + 5; alert = Math.max(0, alert - 35); showBanner("🥻 ছদ্মবেশ! ৫ সেকেন্ড গার্ড দেখতে পাবে না (+" + bn(meta.pts) + ")"); sayApa("শাড়ি বদলে ফেললাম, এখন কে চিনবে?", 2.4); }
+      if (it.kind === "cha"){ speedUntil = elapsed + 6; alert = Math.max(0, alert - 25); showBanner("☕ চা-শক্তি! ৬ সেকেন্ড ঝড়ের গতি (+" + bn(meta.pts) + ")"); sayApa("চা খেয়ে শক্তি ফিরে পেলাম!", 2.4); }
+      else if (it.kind === "disguise"){ disguiseUntil = elapsed + 5; alert = Math.max(0, alert - 35); showBanner("🥻 ছদ্মবেশ! ৫ সেকেন্ড গার্ড দেখতে পাবে না (+" + bn(meta.pts) + ")"); sayApa("এবার কে চিনবে আমাকে!", 2.4); }
       else if (it.kind === "morich"){
         var stunnedCount = 0;
         guards.slice().sort(function(a,b){ return Math.abs(a.x - apa.x) - Math.abs(b.x - apa.x); })
           .forEach(function(g){ if (stunnedCount < 3 && Math.abs(g.x - apa.x) < 560){ g.stunnedUntil = elapsed + 4; stunnedCount++;
             for (var mi = 0; mi < 5; mi++) spawnFx("star", g.x + (Math.random()-.5)*44, g.y - 140 - Math.random()*24, {vx:(Math.random()-.5)*60, vy:-36-Math.random()*40, max:.9, size:10}); } });
         showBanner("🌶️ মরিচ গুঁড়া! কাছের " + bn(stunnedCount) + " গার্ড ৪ সেকেন্ড বিভ্রান্ত (+" + bn(meta.pts) + ")");
-        sayApa("মরিচের ঝাঁজে চোখ বন্ধ! পালাই!", 2.4);
+        sayApa("মরিচের ঝাঁঝ বোঝো এবার!", 2.4);
         tone(980,.16,"square",.07); tone(1240,.2,"square",.06,.12);
       }
       else if (it.kind === "chosma"){ shield = true; showBanner("🕶️ কালো চশমা! একবার ধরা থেকে বাঁচবেন (+" + bn(meta.pts) + ")"); }
@@ -1217,7 +1249,7 @@ function caught(source){
   });
   beaten = {t:0, dur:6.4, source:source, hits:0, mercy:0, mercyTaps:0, mercyWin:false,
             crowd:crowd, hitTimer:.55, cryTimer:0, crowdTimer:1.1, dustTimer:0};
-  sayApa("ধরা পড়ে গেলাম!", 2.2);
+  sayApa(pickNoRepeat(CAUGHT_LINES, "caught"), 2.6);
   $("mercyFill").style.width = "0%";
   $("hitCount").textContent = "";
   $("beatenBar").hidden = false;
@@ -1275,7 +1307,7 @@ function updateBeaten(dt){
   }
   /* crying + crowd dialogue */
   b.cryTimer -= dt;
-  if (b.cryTimer <= 0){ b.cryTimer = 1.55; sayApa(pick(CRY_LINES), 1.5); }
+  if (b.cryTimer <= 0){ b.cryTimer = 1.55; sayApa(pickNoRepeat(CRY_LINES, "cry"), 1.5); }
   b.crowdTimer -= dt;
   if (b.crowdTimer <= 0){
     b.crowdTimer = 1.9;
@@ -1322,10 +1354,10 @@ function finishBeaten(){
   $("caughtText").innerHTML = why + " তারপর জনতা ছুটে এসে দিলো <b>গণধোলাই</b> — মোট <b>" +
     bn(b.hits) + "টা ধপ-ঠাস</b>, চপ্পল উড়লো, মাথায় তারা ঘুরলো! " + mercyText +
     " এ পর্যন্ত মোট <b>" + bn(catchesTotal) + " বার</b> ধরা খেয়েছেন।";
-  $("caughtQuote").textContent = "আপা (কাঁদতে কাঁদতে): “ওরে মা গো... আজ হলো না তো কী, কাল আবার আসব!”  ·  জনতা: “আবার এলে আবার গণধোলাই!”";
+  $("caughtQuote").textContent = "আপা (কাঁদতে কাঁদতে): “" + pickNoRepeat(CAUGHT_LINES, "caughtQuote") + "”  ·  গার্ড: “" + pickNoRepeat(GUARD_REPLIES, "guardQuote") + "”";
   setTicker("গণধোলাই খেয়ে আপা কাঁদতে কাঁদতে ফেরত — মাথায় ব্যান্ডেজ, চোখে পানি!");
   setStatus("😭 গণধোলাই শেষ! আপা কাঁদছেন — আবার চেষ্টা করুন।", "danger");
-  sayApa("হু হু হু... ব্যথা লাগছে!", 3.4);
+  sayApa("আমি ফিরে আসবো... একদিন!", 3.4);
   persistSave();
   $("caughtOverlay").hidden = false;
   updateHud();
@@ -1343,6 +1375,8 @@ function levelComplete(){
   persistSave();
   clearInput();
   sndWin(); confetti();
+  var winLine = pickNoRepeat(WIN_LINES, "win");
+  sayApa(winLine, 3.2);
   if (levelIdx >= LEVELS.length - 1){
     mode = "win";
     var grade = catchesTotal === 0 ? "S" : catchesTotal <= 2 ? "A" : catchesTotal <= 5 ? "B" : "C";
@@ -1353,6 +1387,7 @@ function levelComplete(){
       statBox(bn(itemsGotTotal) + "টা", "জিনিস সংগ্রহ") +
       statBox("⭐ " + bn(totalStars()) + "/" + bn(LEVELS.length * 3), "মোট তারা") +
       statBox("🏆 " + bn(saveData.best || score), "সেরা স্কোর");
+    $("winQuote").textContent = "আপা: “" + winLine + "”";
     $("copyBtn").dataset.result = shareText("win");
     setTicker("আপা ঢুকে গেছেন — পুলিশ-বিজিবি ফাঁকি দিয়ে ঢাকায় পৌঁছে গেছেন!");
     setStatus("🎉 মিশন সফল! আপা ঢাকায় পৌঁছে গেছেন!", "safe");
@@ -1365,6 +1400,7 @@ function levelComplete(){
     $("completeTitle").textContent = L.place + " পার!";
     $("completeText").innerHTML = "আপা আস্তে আস্তে এগিয়ে <b>" + L.place + "</b> পার হয়ে গেলেন। পরের গন্তব্য: <b>" +
       LEVELS[levelIdx + 1].place + "</b>।" + (catchesLevel === 0 ? " একবারও ধরা খাননি — দারুণ!" : "");
+    $("completeQuote").textContent = "আপা: “" + winLine + "”";
     $("completeStats").innerHTML =
       statBox("🏆 " + bn(score), "স্কোর") +
       statBox("+" + bn(bonus), "লেভেল বোনাস") +
@@ -2182,7 +2218,11 @@ function drawGuard(g, x){
 
 /* ================= loop ================= */
 function frame(ts){
-  requestAnimationFrame(frame);
+  setInterval(function(){
+  if (!$("startOverlay").hidden)
+    $("menuQuote").textContent = "“" + pickNoRepeat(MENU_QUOTES, "menu") + "” — আপা";
+}, 3500);
+requestAnimationFrame(frame);
   if (!lastTs) lastTs = ts;
   var dt = Math.min(.05, (ts - lastTs) / 1000);
   lastTs = ts;
